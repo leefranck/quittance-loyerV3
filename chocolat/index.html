@@ -5,30 +5,69 @@
 <title>Il est où mon chocolat ? 🍫</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{overflow:hidden;color:#512716;background:#ffdea2}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}#stage{position:relative;display:grid;place-items:center;min-height:100vh;min-height:100dvh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 43%,#fff5d5 0,#ffdfa4 36%,#ed9a65 100%)}#stage:before{content:"";position:absolute;inset:-50%;z-index:-1;background:repeating-conic-gradient(from 0deg,transparent 0deg 12deg,#fff1cc55 12deg 24deg);animation:spin 75s linear infinite}#rain,#bursts{position:absolute;inset:0;pointer-events:none;overflow:hidden}#rain{z-index:0}#bursts{z-index:8}.flake{position:absolute;top:-16vh;left:var(--x);font-size:var(--s);animation:fall var(--d) linear var(--delay) infinite;filter:drop-shadow(0 5px 2px #793a2730);user-select:none;will-change:transform}.flake:nth-child(5n){filter:drop-shadow(0 6px 3px #793a2755)}@keyframes fall{0%{transform:translate3d(0,-12vh,0) rotate(var(--r))}100%{transform:translate3d(var(--drift),135vh,0) rotate(calc(var(--r) + 360deg))}}@keyframes spin{to{transform:rotate(360deg)}}.hero{z-index:2;position:relative;width:min(92vw,760px);text-align:center;padding:clamp(20px,5vw,44px);border:3px solid #fff3d4;border-radius:44px;background:#fff2d5ee;box-shadow:0 12px 0 #9c4a2d,0 30px 65px #71371b55;backdrop-filter:blur(8px)}.kicker{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.18em;border:2px solid #8a4629;border-radius:99px;padding:8px 14px;background:#ffd885;transform:rotate(-4deg);margin:0 auto 13px}.big{font-size:clamp(70px,13vw,130px);line-height:1;display:block;margin:0 auto 10px;padding:0;border:0;background:none;filter:drop-shadow(0 12px 0 #b96e4260);animation:wiggle 1.8s ease-in-out infinite} @keyframes wiggle{0%,100%{transform:translateY(0) rotate(-13deg) scale(1)}25%{transform:translateY(-13px) rotate(13deg) scale(1.09)}50%{transform:translateY(0) rotate(-8deg) scale(1)}75%{transform:translateY(-8px) rotate(9deg)}}h1{font-size:clamp(37px,7vw,87px);letter-spacing:-.07em;font-weight:1000;line-height:.98;margin:0;transform:rotate(-3deg);text-shadow:2px 3px #fff,4px 5px #efb16b}h1 span{display:inline-block;color:#9b3b20;animation:pulse 1.7s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.065) rotate(2deg)}}#status{font-size:clamp(14px,2.1vw,18px);font-weight:650;margin:24px 0 15px;min-height:2.6em;display:grid;place-items:center}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.action{border:2px solid #542710;border-radius:99px;color:#fff4d8;background:#743b21;box-shadow:0 5px 0 #42200f;padding:12px 20px;font-weight:850;transition:transform .15s,box-shadow .15s}.action:active{transform:translateY(4px);box-shadow:0 1px 0 #42200f}.action.alt{background:#ffcb6e;color:#512716}.score{position:absolute;top:15px;left:15px;z-index:5;padding:9px 14px;border:2px solid #743b21;border-radius:99px;background:#fff0d2;box-shadow:0 3px 0 #743b21;font-size:13px;font-weight:800}.hint{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);z-index:4;font-size:12px;font-weight:800;background:#fff0d2e8;border-radius:99px;padding:8px 14px;max-width:95vw;text-align:center;pointer-events:none}#gold{position:absolute;z-index:6;border:0;background:transparent;font-size:clamp(34px,6vw,58px);filter:drop-shadow(0 0 9px #fff) drop-shadow(0 0 10px #ffcf14);padding:4px;line-height:1;transition:left .2s,top .2s;animation:gold .9s alternate infinite ease-in-out}#gold:after{content:"✨";position:absolute;right:-5px;top:-10px;font-size:.55em}#gold[hidden]{display:none}@keyframes gold{to{transform:scale(1.15) rotate(14deg)}}.particle{position:absolute;left:var(--px);top:var(--py);font-size:var(--size);animation:pop var(--dur) cubic-bezier(.12,.6,.35,1) forwards;will-change:transform,opacity}@keyframes pop{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}75%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.2)}}.shake{animation:shake .5s ease-in-out!important}@keyframes shake{0%,100%{transform:rotate(0)}20%,60%{transform:translateX(-10px) rotate(-2deg)}40%,80%{transform:translateX(10px) rotate(2deg)}}.win{animation:win .7s ease-in-out}@keyframes win{0%,100%{transform:scale(1)}40%{transform:scale(1.06) rotate(3deg)}70%{transform:scale(.97) rotate(-2deg)}}@media(max-height:500px){.hero{padding:16px;border-radius:28px}.big{font-size:60px}.kicker{margin-bottom:5px}h1{font-size:42px}#status{margin:12px 0 8px;min-height:1.6em}.hint{display:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition:none!important}.flake{top:var(--staticY);transform:rotate(var(--r));animation:none!important}.particle{display:none}}
+/* Chocolate invasion: the canvas covers the entire screen, with a second layer over the card. */
+#rain,#bursts{width:100%;height:100%;display:block}
+#stage:before{animation-duration:24s}
+.big{animation-duration:.8s}
+h1 span{animation-duration:.9s}
+.hero{background:#fff2d5e8;backdrop-filter:none}
+@media(prefers-reduced-motion:reduce){#stage:before,.big,h1 span{animation:none!important}}
 </style>
 </head>
-<body><main id="stage"><div id="rain" aria-hidden="true"></div><div class="score">🍫 Chocolats trouvés : <span id="count">0</span></div><section class="hero" id="hero"><div class="kicker">🚨 ALERTE GOURMANDISE</div><button class="big" id="big" aria-label="Faire exploser les chocolats">🍫</button><h1>il est où mon <span>chocolat ?</span></h1><p id="status" aria-live="polite">Quelqu’un a vu mon chocolat ?! 👀</p><div class="actions"><button class="action" id="search">🔎 Je cherche !</button><button class="action alt" id="chaos">🍫 Plus de chocolat !</button></div></section><button id="gold" aria-label="Attraper le chocolat doré" hidden>🍫</button><div id="bursts" aria-hidden="true"></div><div class="hint">Tempête de chocolat permanente ! 🍫 Attrape le chocolat doré !</div></main>
+<body><main id="stage"><canvas id="rain" aria-hidden="true"></canvas><div class="score">🍫 Chocolats trouvés : <span id="count">0</span></div><section class="hero" id="hero"><div class="kicker">🚨 ALERTE GOURMANDISE</div><button class="big" id="big" aria-label="Faire exploser les chocolats">🍫</button><h1>il est où mon <span>chocolat ?</span></h1><p id="status" aria-live="polite">Quelqu’un a vu mon chocolat ?! 👀</p><div class="actions"><button class="action" id="search">🔎 Je cherche !</button><button class="action alt" id="chaos">🍫 Plus de chocolat !</button></div></section><button id="gold" aria-label="Attraper le chocolat doré" hidden>🍫</button><canvas id="bursts" aria-hidden="true"></canvas><div class="hint">INVASION DE CHOCOLAT INCONTRÔLABLE 🍫 Attrape le chocolat doré !</div></main>
 <script>
 const stage=document.getElementById('stage'), rain=document.getElementById('rain'), bursts=document.getElementById('bursts'), hero=document.getElementById('hero'), gold=document.getElementById('gold'), status=document.getElementById('status'), count=document.getElementById('count');
 let score=0,attempt=0,dodges=0;const rand=(a,b)=>a+Math.random()*(b-a);const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function makeRain(n){for(let i=0;i<n;i++){if(rain.children.length>=190)break;const el=document.createElement('span');el.className='flake';el.textContent='🍫';const d=rand(5,14);for(const [k,v] of Object.entries({'--x':rand(-5,100)+'%','--s':rand(20,82)+'px','--d':d+'s','--delay':-rand(0,d)+'s','--r':rand(-180,180)+'deg','--drift':rand(-160,160)+'px','--staticY':rand(0,100)+'%'}))el.style.setProperty(k,v);rain.append(el)}}
-makeRain(175);
-function burst(x,y,n=40){if(reduced)return;for(let i=0;i<n;i++){if(bursts.children.length>=340)bursts.firstChild.remove();const p=document.createElement('span');p.className='particle';p.textContent=Math.random()<.83?'🍫':['✨','🤎','🎉'][Math.floor(rand(0,3))];const a=rand(0,Math.PI*2),r=rand(65,Math.max(stage.clientWidth,stage.clientHeight)*.75);for(const [k,v] of Object.entries({'--px':x+'px','--py':y+'px','--size':rand(19,63)+'px','--dx':Math.cos(a)*r+'px','--dy':Math.sin(a)*r+'px','--rot':rand(-650,650)+'deg','--dur':rand(.65,1.55)+'s'}))p.style.setProperty(k,v);bursts.append(p);p.addEventListener('animationend',()=>p.remove(),{once:true})}}
-// Permanent chocolate fireworks: staggered explosions across the entire viewport.
-let stormTimer=null,stormStep=0;
-function chocolateStorm(){
-  if(reduced||document.hidden)return;
-  const w=stage.clientWidth,h=stage.clientHeight;
-  if(!w||!h)return;
-  for(let i=0;i<3;i++){
-    const cell=(stormStep++%12),col=cell%4,row=Math.floor(cell/4);
-    burst((col+rand(.12,.88))*w/4,(row+rand(.12,.88))*h/3,Math.floor(rand(15,22)));
+// Canvas layers: fixed-size particle pools, pre-rendered sprites, no DOM churn.
+const back=rain.getContext('2d'),front=bursts.getContext('2d');
+const sprites=[];
+function sprite(draw){const c=document.createElement('canvas');c.width=c.height=256;draw(c.getContext('2d'));return c}
+sprites.push(sprite(c=>{c.font='208px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('🍫',128,132)}));
+function chocolateBar(base,light,dark,extraDark){return sprite(c=>{
+  c.translate(128,128);c.rotate(-.29);c.translate(-128,-128);
+  const x=58,y=25,w=140,h=205;
+  function rr(x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+  c.shadowColor='#250c0566';c.shadowBlur=9;c.shadowOffsetY=6;
+  rr(x,y+5,w,h,10);c.fillStyle=dark;c.fill();c.shadowBlur=0;c.shadowOffsetY=0;
+  let g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,light);g.addColorStop(.24,base);g.addColorStop(1,dark);
+  rr(x,y,w,h,9);c.fillStyle=g;c.fill();
+  for(let row=0;row<4;row++)for(let col=0;col<2;col++){
+    const tx=x+6+col*65,ty=y+6+row*49;
+    rr(tx,ty,62,46,5);c.fillStyle=extraDark;c.fill();
+    const tile=c.createLinearGradient(tx,ty,tx+35,ty+46);tile.addColorStop(0,light);tile.addColorStop(.28,base);tile.addColorStop(1,dark);
+    rr(tx+3,ty+3,56,40,4);c.fillStyle=tile;c.fill();
+    c.strokeStyle=light+'80';c.lineWidth=1.5;c.beginPath();c.moveTo(tx+8,ty+7);c.lineTo(tx+49,ty+7);c.stroke();
   }
+})}
+sprites.push(chocolateBar('#40221c','#784332','#23100e','#160a08'));
+sprites.push(chocolateBar('#291714','#58352b','#160b09','#100605'));
+sprites.push(chocolateBar('#4e2a20','#92563e','#2a120e','#1c0c08'));
+sprites.push(chocolateBar('#91603d','#c38b60','#57321d','#3a1c0e'));
+let W=1,H=1,dpr=1,field=[],fireworks=[],maxFireworks=600,extra=0,spawnClock=0,last=0,raf=0,cellIndex=0;
+const TAU=Math.PI*2;
+function chooseSprite(){const t=Math.random();return sprites[t<.37?0:t<.63?1:t<.85?2:t<.96?3:4]}
+function chooseSize(){const t=Math.random(),m=Math.min(W,H);if(t<.30)return rand(9,24);if(t<.64)return rand(25,54);if(t<.88)return rand(55,100);if(t<.97)return rand(100,166);return rand(170,Math.max(180,Math.min(340,m*.68)))}
+function targetCount(){return Math.round(Math.max(320,Math.min(960,W*H/1450))+extra)}
+function makeOne(){const a=rand(0,TAU),speed=rand(95,420);return {x:rand(0,W),y:rand(0,H),s:chooseSize(),vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,rot:rand(0,TAU),spin:rand(-5.4,5.4),img:chooseSprite(),fg:Math.random()<.30,phase:rand(0,TAU),wave:rand(12,65),opacity:rand(.8,1)}}
+function fitField(){const n=targetCount();while(field.length<n)field.push(makeOne());if(field.length>n)field.length=n}
+function makeRain(n){extra=Math.min(300,extra+n*2);fitField();if(reduced)paint(0)}
+function resizeStorm(){const oldW=W,oldH=H;W=Math.max(1,stage.clientWidth);H=Math.max(1,stage.clientHeight);dpr=Math.min(window.devicePixelRatio||1,1.5);maxFireworks=Math.round(Math.max(360,Math.min(850,W*H/1700)));
+  for(const canvas of [rain,bursts]){canvas.width=Math.ceil(W*dpr);canvas.height=Math.ceil(H*dpr)}
+  back.setTransform(dpr,0,0,dpr,0,0);front.setTransform(dpr,0,0,dpr,0,0);
+  for(const p of field){p.x*=W/oldW;p.y*=H/oldH}fitField();if(reduced)paint(0)
 }
-function startStorm(){if(reduced||document.hidden||stormTimer!==null)return;chocolateStorm();chocolateStorm();stormTimer=setInterval(chocolateStorm,280)}
-function stopStorm(){if(stormTimer!==null){clearInterval(stormTimer);stormTimer=null}}
+function burst(x,y,n=40){if(reduced)return;for(let i=0;i<n;i++){const a=rand(0,TAU),v=rand(130,Math.min(1150,Math.max(W,H)*1.1)),s=chooseSize();if(fireworks.length>=maxFireworks)fireworks.shift();fireworks.push({x:x+rand(-28,28),y:y+rand(-28,28),vx:Math.cos(a)*v,vy:Math.sin(a)*v,s,rot:rand(0,TAU),spin:rand(-12,12),img:chooseSprite(),age:0,life:rand(.75,1.8),fg:Math.random()<.63,opacity:1})}}
+function chocolateStorm(){const cols=6,rows=4;for(let i=0;i<4;i++){const cell=cellIndex++%(cols*rows),col=cell%cols,row=Math.floor(cell/cols);burst((col+rand(.08,.92))*W/cols,(row+rand(.08,.92))*H/rows,Math.floor(rand(9,17)))}if(Math.random()<.5){const edge=Math.floor(rand(0,4));burst(edge===0?0:edge===1?W:rand(0,W),edge===2?0:edge===3?H:rand(0,H),18)}}
+function draw(c,p,size,alpha){c.save();c.globalAlpha=alpha;c.translate(p.x,p.y);c.rotate(p.rot);c.drawImage(p.img,-size/2,-size/2,size,size);c.restore()}
+function paint(dt){back.clearRect(0,0,W,H);front.clearRect(0,0,W,H);
+  for(const p of field){if(dt){p.phase+=dt*2.7;p.x+=(p.vx+Math.sin(p.phase)*p.wave)*dt;p.y+=(p.vy+Math.cos(p.phase)*p.wave)*dt;p.rot+=p.spin*dt;const m=p.s*.7;if(p.x<-m)p.x=W+m;if(p.x>W+m)p.x=-m;if(p.y<-m)p.y=H+m;if(p.y>H+m)p.y=-m}draw(p.fg?front:back,p,p.s,p.opacity)}
+  for(let i=fireworks.length-1;i>=0;i--){const p=fireworks[i];p.age+=dt;if(p.age>=p.life){fireworks[i]=fireworks[fireworks.length-1];fireworks.pop();continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.spin*dt;const t=p.age/p.life;const s=p.s*(.65+.65*Math.min(1,t*5));draw(p.fg?front:back,p,s,Math.min(1,(1-t)*4))}
+}
+function tick(t){const dt=last?Math.min(.045,(t-last)/1000):0;last=t;spawnClock+=dt;while(spawnClock>=.09){spawnClock-=.09;chocolateStorm()}paint(dt);raf=requestAnimationFrame(tick)}
+function startStorm(){if(reduced||document.hidden||raf)return;last=0;for(let i=0;i<5;i++)chocolateStorm();paint(0);raf=requestAnimationFrame(tick)}
+function stopStorm(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
 document.addEventListener('visibilitychange',()=>document.hidden?stopStorm():startStorm());
-startStorm();
+window.addEventListener('resize',resizeStorm);resizeStorm();startStorm();
 function fromButton(el,n){const a=el.getBoundingClientRect(),b=stage.getBoundingClientRect();burst(a.left+a.width/2-b.left,a.top+a.height/2-b.top,n)}
 function bounce(cls){hero.classList.remove('shake','win');void hero.offsetWidth;hero.classList.add(cls);setTimeout(()=>hero.classList.remove(cls),750)}
 function placeGold(){gold.hidden=false;const w=stage.clientWidth,h=stage.clientHeight,g=gold.getBoundingClientRect(),s=stage.getBoundingClientRect(),r=hero.getBoundingClientRect();let best=null;for(let i=0;i<60;i++){let x=rand(9,Math.max(10,w-g.width-9)),y=rand(55,Math.max(56,h-g.height-48));const outside=x+g.width<r.left-s.left-3||x>r.right-s.left+3||y+g.height<r.top-s.top-3||y>r.bottom-s.top+3;if(outside){best={x,y};break}}if(!best)best={x:Math.max(9,w-g.width-12),y:Math.max(55,h-g.height-46)};gold.style.left=best.x+'px';gold.style.top=best.y+'px'}
